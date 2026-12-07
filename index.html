@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0305" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>The Wedding Of Caca &amp; Iqbal</title>
+  <meta name="description" content="Undangan Pernikahan Digital Cantika Tresna Dewi (Caca) &amp; Muhamad Iqbal Al-Ihsan (Iqbal)" />
+
+  <!-- Google Fonts: Editorial Serif & Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+
+  <!-- Audio Element (Optional MP3 from config.js) -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- COVER / OPENING SCREEN -->
+  <section id="cover-screen" class="cover-screen" aria-label="Sampul Undangan">
+    <div class="cover-vignette"></div>
+    <div class="cover-content">
+      <p class="cover-subtitle reveal-cover">The Wedding Of</p>
+      <h1 class="cover-names reveal-cover" id="cover-couple-names">Cantika &amp; Pasangan</h1>
+
+      <div class="cover-guest-box reveal-cover">
+        <p class="cover-to-label">Kepada Yth.</p>
+        <p class="cover-to-sub">Bapak/Ibu/Saudara/i</p>
+        <p class="cover-guest-name" id="guest-name">Guest Name</p>
+      </div>
+
+      <button id="open-invitation-btn" class="btn-open-invitation reveal-cover" type="button">
+        <span>Buka Undangan</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PERSISTENT CINEMATIC BACKGROUND -->
+  <div id="bg-layer" class="bg-layer" aria-hidden="true">
+    <video id="bg-video" class="bg-video" autoplay muted loop playsinline></video>
+    <div id="bg-fallback" class="bg-fallback"></div>
+    <div class="bg-film-grain"></div>
+    <div class="bg-scrim"></div>
+  </div>
+
+  <!-- FLOATING CONTROLS (Auto-scroll & Music, bottom-right) -->
+  <div id="floating-controls" class="floating-controls hidden" aria-label="Kontrol Undangan">
+    <button id="btn-autoscroll" class="float-btn" type="button" title="Auto Scroll" aria-label="Auto Scroll">
+      <!-- Chevron / Scroll Icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+    <button id="btn-music" class="float-btn" type="button" title="Putar / Jeda Musik" aria-label="Musik Latar">
+      <!-- Speaker / Music Icon -->
+      <svg id="icon-music-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="icon-music-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- MAIN INVITATION CONTENT -->
+  <main id="main-content" class="main-content">
+
+    <!-- 1. HERO / VIDEO INTRO -->
+    <section id="hero" class="section section-hero">
+      <div class="hero-inner reveal-on-scroll">
+        <h2 class="hero-names" id="hero-couple-names">Caca &amp; Iqbal</h2>
+        <p class="hero-date" id="hero-date">The Wedding Invitation</p>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+
+    <!-- 2. MEMPELAI WANITA (BRIDE) -->
+    <section id="bride" class="section section-profile section-bride">
+      <div class="profile-photo-wrap">
+        <img id="bride-photo" src="assets/bride.svg" alt="Mempelai Wanita" class="profile-photo" />
+        <div class="profile-gradient-overlay"></div>
+      </div>
+      <div class="profile-info reveal-on-scroll">
+        <h2 class="profile-name" id="bride-name">Cantika Putri</h2>
+        <p class="profile-order" id="bride-order">Putri Pertama dari</p>
+        <p class="profile-parents" id="bride-parents">Bapak Mempelai Wanita &amp; Ibu Mempelai Wanita</p>
+        <div class="profile-actions">
+          <a id="bride-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-instagram hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span id="bride-wa-handle">WhatsApp</span>
+          </a>
+          <a id="bride-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-instagram hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span id="bride-ig-handle"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI PRIA (GROOM) -->
+    <section id="groom" class="section section-profile section-groom">
+      <div class="profile-photo-wrap">
+        <img id="groom-photo" src="assets/groom.svg" alt="Mempelai Pria" class="profile-photo" />
+        <div class="profile-gradient-overlay profile-gradient-maroon"></div>
+      </div>
+      <div class="profile-info reveal-on-scroll">
+        <h2 class="profile-name" id="groom-name">Nama Mempelai Pria</h2>
+        <p class="profile-order" id="groom-order">Putra Kedua dari</p>
+        <p class="profile-parents" id="groom-parents">Bapak Mempelai Pria &amp; Ibu Mempelai Pria</p>
+        <div class="profile-actions profile-actions-right">
+          <a id="groom-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-instagram hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span id="groom-wa-handle">WhatsApp</span>
+          </a>
+          <a id="groom-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-instagram hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span id="groom-ig-handle"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QURANIC QUOTE -->
+    <section id="quote" class="section section-quote">
+      <div class="container-narrow reveal-on-scroll">
+        <p class="quote-text" id="quote-text">
+          Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.
+        </p>
+        <p class="quote-source" id="quote-source">(QS. Ar-Rum: 21)</p>
+      </div>
+    </section>
+
+    <!-- 5. PEMBUKA WAKTU ACARA (UNIK - PENGGANTI COUNTDOWN) -->
+    <section id="event-reveal-trigger" class="section section-reveal-trigger">
+      <div class="container-narrow reveal-on-scroll">
+        <div class="reveal-trigger-card" id="reveal-trigger-card">
+          <h2 class="section-heading" id="reveal-prompt-title">Waktu Acara</h2>
+          <p class="reveal-prompt-text" id="reveal-prompt-text">
+            Penasaran kapan momen bahagia kami berlangsung? Klik tombol di bawah ini untuk membuka detail waktu Akad &amp; Resepsi.
+          </p>
+          <button id="btn-unlock-events" class="btn-unlock-events" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+            </svg>
+            <span id="btn-unlock-events-text">Buka Waktu Acara</span>
+          </button>
+          <p id="reveal-unlocked-badge" class="reveal-unlocked-badge hidden">
+            ✓ Waktu acara sudah terbuka — lihat detailnya di bawah
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AKAD NIKAH & RESEPSI PERNIKAHAN -->
+    <section id="events" class="section section-events">
+      <div class="container-narrow">
+        <!-- State Terkunci sebelum tombol di atas diklik -->
+        <div id="events-locked-state" class="events-locked-card reveal-on-scroll">
+          <div class="locked-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3 class="locked-title">Akad Nikah &amp; Resepsi</h3>
+          <p class="locked-notice" id="events-locked-notice">
+            Waktu acara masih tersembunyi. Klik tombol di atas terlebih dahulu untuk mengetahui jadwal Akad &amp; Resepsi.
+          </p>
+          <button id="btn-scroll-to-unlock" class="btn-pill btn-scroll-top" type="button">
+            <span>↑ Klik Tombol di Atas</span>
+          </button>
+        </div>
+
+        <!-- Detail Acara setelah dibuka -->
+        <div id="events-unlocked-content" class="events-unlocked-content hidden">
+          <!-- Akad Nikah -->
+          <div class="event-block">
+            <h2 class="event-title" id="akad-title">Akad Nikah</h2>
+            <p class="event-dayname" id="akad-dayname">Sabtu</p>
+            <p class="event-day" id="akad-day">26</p>
+            <p class="event-month" id="akad-month">Desember 2026</p>
+            <p class="event-time" id="akad-time">Pukul : 09.00 WIB - Selesai</p>
+            <p class="event-venue" id="akad-venue">Al-Mumtaz Islamic Centre</p>
+            <p class="event-address" id="akad-address"></p>
+            <a id="akad-maps" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <span>Buka Maps</span>
+            </a>
+          </div>
+
+          <!-- Resepsi Pernikahan -->
+          <div class="event-block">
+            <h2 class="event-title" id="resepsi-title">Resepsi Pernikahan</h2>
+            <p class="event-dayname" id="resepsi-dayname">Sabtu</p>
+            <p class="event-day" id="resepsi-day">26</p>
+            <p class="event-month" id="resepsi-month">Desember 2026</p>
+            <p class="event-time" id="resepsi-time">Pukul : 11.00 s.d 15.00 WIB</p>
+            <p class="event-venue" id="resepsi-venue">Al-Mumtaz Islamic Centre</p>
+            <p class="event-address" id="resepsi-address"></p>
+            <a id="resepsi-maps" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <span>Buka Maps</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DRESSCODE -->
+    <section id="dresscode" class="section section-dresscode">
+      <div class="container-narrow reveal-on-scroll">
+        <h2 class="section-heading" id="dresscode-title">Dresscode</h2>
+        <div class="dresscode-swatches" id="dresscode-swatches"></div>
+        <p class="dresscode-label" id="dresscode-label">Maroon, Hijau, Putih</p>
+        <p class="dresscode-desc" id="dresscode-desc"></p>
+      </div>
+    </section>
+
+    <!-- 8. LIVE STREAMING -->
+    <section id="livestream" class="section section-livestream">
+      <div class="container-narrow reveal-on-scroll">
+        <h2 class="section-heading" id="livestream-title">Live Streaming</h2>
+        <p class="livestream-desc" id="livestream-desc"></p>
+        <a id="livestream-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-livestream">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+          </svg>
+          <span id="livestream-btn-text">Klik disini</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 9. OUR LOVE STORY -->
+    <section id="lovestory" class="section section-lovestory">
+      <div class="container-narrow reveal-on-scroll">
+        <div class="framed-card">
+          <h2 class="section-heading framed-heading">Our Love Story</h2>
+          <div id="lovestory-list" class="lovestory-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. THE MOMENTS OF (GALLERY) -->
+    <section id="gallery" class="section section-gallery">
+      <div class="container-wide reveal-on-scroll">
+        <h2 class="section-heading">The Moments Of</h2>
+        <p class="gallery-couple" id="gallery-couple">Cantika &amp; Pasangan</p>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- 11. WEDDING GIFT -->
+    <section id="gift" class="section section-gift">
+      <div class="container-narrow reveal-on-scroll">
+        <h2 class="section-heading">Wedding Gift</h2>
+        <p class="gift-intro" id="gift-intro"></p>
+        <div id="gift-accounts" class="gift-accounts"></div>
+        <div id="gift-address-box" class="gift-address-box">
+          <p class="gift-address-title">Kirim Kado :</p>
+          <p class="gift-address-text" id="gift-address"></p>
+          <button id="copy-address-btn" class="btn-copy-inline" type="button">Salin Alamat</button>
+        </div>
+        <div class="gift-wa-contact">
+          <p class="gift-wa-title">Konfirmasi / Hubungi Mempelai via WhatsApp :</p>
+          <div class="gift-wa-buttons">
+            <a id="wa-contact-bride" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill">
+              <span>WA Caca</span>
+            </a>
+            <a id="wa-contact-groom" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill">
+              <span>WA Iqbal</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. UCAPAN & RSVP -->
+    <section id="rsvp" class="section section-rsvp">
+      <div class="container-narrow reveal-on-scroll">
+        <div class="framed-card rsvp-card">
+          <h2 class="section-heading">Ucapan &amp; RSVP</h2>
+          <p class="rsvp-subtitle">Berikan Ucapan &amp; Doa Serta Konfirmasi Kehadiran Untuk Hari Bahagia Kami.</p>
+          <p class="rsvp-deadline" id="rsvp-deadline">Mohon konfirmasi kehadiran sebelum 23 Desember 2026.</p>
+
+          <div class="rsvp-counters">
+            <button type="button" class="rsvp-counter-box counter-hadir active" data-status="hadir">
+              <span class="counter-num" id="count-hadir">0</span>
+              <span class="counter-text">Hadir</span>
+            </button>
+            <button type="button" class="rsvp-counter-box counter-tidak" data-status="tidak">
+              <span class="counter-num" id="count-tidak">0</span>
+              <span class="counter-text">Tidak Hadir</span>
+            </button>
+          </div>
+
+          <form id="rsvp-form" class="rsvp-form">
+            <input type="hidden" id="rsvp-status" value="hadir" />
+            <div class="form-group">
+              <input type="text" id="rsvp-name" placeholder="Nama Lengkap (Wajib diisi)" required maxlength="60" />
+            </div>
+            <div class="form-group">
+              <input type="tel" id="rsvp-wa" placeholder="Nomor WhatsApp (cth: 08123456789)" required maxlength="20" pattern="[0-9+\-\s]{8,20}" />
+            </div>
+            <div class="form-group">
+              <textarea id="rsvp-message" rows="4" placeholder="Ucapan &amp; Doa" required maxlength="400"></textarea>
+            </div>
+            <p class="rsvp-privacy-note">Wajib isi Nama, Nomor WhatsApp, &amp; Ucapan untuk mendapatkan QR Code registrasi kehadiran. Nomor WA tidak ditampilkan ke publik.</p>
+            <button type="submit" class="btn-rsvp-submit">Kirim &amp; Dapatkan QR Code</button>
+          </form>
+
+          <!-- Tiket QR Tamu (tampil setelah mengisi RSVP) -->
+          <div id="rsvp-ticket-box" class="rsvp-ticket-box hidden">
+            <p class="ticket-badge-title">QR Registrasi Kehadiran Anda</p>
+            <div class="ticket-qr-wrap">
+              <canvas id="inline-qr-canvas" width="200" height="200"></canvas>
+            </div>
+            <p class="ticket-guest-name" id="inline-ticket-name"></p>
+            <p class="ticket-code-label" id="inline-ticket-code"></p>
+            <div class="ticket-actions">
+              <button type="button" id="btn-inline-download-qr" class="btn-pill btn-download-qr">
+                <span>Download QR Code</span>
+              </button>
+              <button type="button" id="btn-open-qr-modal" class="btn-copy-inline">Perbesar Tiket</button>
+            </div>
+          </div>
+
+          <div class="rsvp-wishes-header">
+            <span>Ucapan &amp; Doa Tamu</span>
+          </div>
+          <div id="rsvp-wishes-list" class="rsvp-wishes-list"></div>
+
+          <!-- Floral Divider SVG -->
+          <div class="rsvp-floral" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 52V28"/>
+              <path d="M32 38C25 38 20 33 20 26C27 26 32 31 32 38Z"/>
+              <path d="M32 42C39 42 44 37 44 30C37 30 32 35 32 42Z"/>
+              <path d="M32 28C27 24 26 16 32 11C38 16 37 24 32 28Z"/>
+              <path d="M32 28C26 26 21 21 23 14C29 16 32 22 32 28Z"/>
+              <path d="M32 28C38 26 43 21 41 14C35 16 32 22 32 28Z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. CLOSING / TERIMA KASIH -->
+    <section id="closing" class="section section-closing">
+      <div class="closing-photo-wrap">
+        <img id="closing-photo" src="assets/closing.svg" alt="Foto Penutup" class="closing-photo" />
+        <div class="closing-overlay"></div>
+      </div>
+      <div class="closing-content reveal-on-scroll">
+        <h2 class="closing-names" id="closing-couple-names">Cantika &amp; Pasangan</h2>
+        <p class="closing-msg" id="closing-message">Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.</p>
+        <p class="closing-thanks" id="closing-signature">Terima Kasih.</p>
+        <p class="closing-credit" id="closing-credit">Made With Love</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Galeri Foto">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup">&times;</button>
+    <img id="lightbox-img" src="" alt="Preview Foto" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <!-- QR CODE TICKET MODAL -->
+  <div id="qr-modal" class="qr-modal hidden" role="dialog" aria-modal="true" aria-label="Tiket QR Registrasi">
+    <div class="qr-modal-card">
+      <button id="qr-modal-close" class="qr-modal-close" type="button" aria-label="Tutup">&times;</button>
+      <p class="qr-modal-subtitle">QR Registrasi Kehadiran</p>
+      <h3 class="qr-modal-couple">Caca &amp; Iqbal</h3>
+      <div class="qr-canvas-frame">
+        <canvas id="modal-qr-canvas" width="240" height="240"></canvas>
+      </div>
+      <p class="qr-modal-name" id="modal-ticket-name"></p>
+      <p class="qr-modal-meta" id="modal-ticket-meta"></p>
+      <p class="qr-modal-hint">Simpan / Download QR Code ini untuk ditunjukkan kepada panitia saat registrasi kehadiran di lokasi acara.</p>
+      <button id="btn-modal-download-qr" class="btn-download-qr-primary" type="button">
+        Download QR Code (.PNG)
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
