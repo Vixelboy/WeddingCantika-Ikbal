@@ -4,6 +4,6 @@
   "private": true,
   "description": "Undangan Digital Caca & Iqbal dengan RSVP, QR Code Check-in, dan Web Admin (Vercel + Supabase)",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   }
 }
