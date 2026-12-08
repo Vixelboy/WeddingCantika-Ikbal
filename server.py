@@ -7,7 +7,9 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 PORT = 8080
-ADMIN_PIN = os.environ.get("UNDANGAN_ADMIN_PIN", "261226")
+ADMIN_USERNAME = os.environ.get("UNDANGAN_ADMIN_USER", "admin")
+ADMIN_PASSWORD = os.environ.get("UNDANGAN_ADMIN_PASSWORD", "cniq123#")
+ACTIVE_TOKENS = set()
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rsvp_data.json")
 DATA_LOCK = threading.Lock()
 WIB = timezone(timedelta(hours=7))
@@ -103,11 +105,19 @@ class InvitationHandler(SimpleHTTPRequestHandler):
         return json.loads(raw.decode("utf-8"))
 
     def _is_admin_authorized(self):
-        pin = (self.headers.get("X-Admin-Pin") or "").strip()
-        return pin == ADMIN_PIN
+        auth = (self.headers.get("Authorization") or "").strip()
+        if auth.startswith("Bearer "):
+            token = auth[7:].strip()
+        else:
+            token = (self.headers.get("X-Admin-Token") or "").strip()
+        return bool(token and token in ACTIVE_TOKENS)
 
     def do_GET(self):
         parsed = urlparse(self.path)
+        if parsed.path in ("/rsvp_data.json", "/server.py", "/.env", "/supabase_schema.sql"):
+            self._send_json(403, {"error": "Forbidden"})
+            return
+
         if parsed.path == "/api/rsvp":
             with DATA_LOCK:
                 entries = load_entries()
@@ -116,7 +126,7 @@ class InvitationHandler(SimpleHTTPRequestHandler):
 
         if parsed.path == "/api/admin/rsvp":
             if not self._is_admin_authorized():
-                self._send_json(401, {"error": "PIN Admin salah atau belum diisi."})
+                self._send_json(401, {"error": "Sesi admin habis atau belum login."})
                 return
             with DATA_LOCK:
                 entries = load_entries()
@@ -172,10 +182,19 @@ class InvitationHandler(SimpleHTTPRequestHandler):
             return
 
         if parsed.path == "/api/admin/auth":
-            if not self._is_admin_authorized():
-                self._send_json(401, {"error": "PIN Admin salah."})
+            try:
+                data = self._read_json()
+            except Exception:
+                self._send_json(400, {"error": "Invalid JSON"})
                 return
-            self._send_json(200, {"ok": True})
+            username = str(data.get("username", "")).strip()
+            password = str(data.get("password", ""))
+            if username.lower() != ADMIN_USERNAME.lower() or password != ADMIN_PASSWORD:
+                self._send_json(401, {"error": "ID atau password admin salah."})
+                return
+            token = secrets.token_urlsafe(24)
+            ACTIVE_TOKENS.add(token)
+            self._send_json(200, {"ok": True, "token": token, "user": {"username": ADMIN_USERNAME, "role": "admin"}})
             return
 
         if parsed.path == "/api/admin/checkin":
@@ -240,5 +259,5 @@ class InvitationHandler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     server = ThreadingHTTPServer(("0.0.0.0", PORT), InvitationHandler)
-    print(f"Serving invitation at http://localhost:{PORT} (Admin PIN: {ADMIN_PIN})")
+    print(f"Serving invitation at http://localhost:{PORT} (Admin ID: {ADMIN_USERNAME})")
     server.serve_forever()

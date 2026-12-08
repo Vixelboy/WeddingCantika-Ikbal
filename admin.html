@@ -12,14 +12,15 @@
 </head>
 <body>
 
-  <!-- PIN LOGIN SCREEN -->
+  <!-- LOGIN SCREEN -->
   <section id="admin-login-screen" class="login-screen">
     <div class="login-card">
       <p class="login-eyebrow">Web Admin &amp; Registrasi Tamu</p>
       <h1 class="login-title">Caca &amp; Iqbal</h1>
-      <p class="login-desc">Masukkan PIN Admin untuk membuka scanner QR, daftar ucapan, dan data nomor WhatsApp tamu.</p>
+      <p class="login-desc">Masuk dengan ID &amp; Password Admin untuk membuka scanner QR, daftar ucapan, dan data nomor WhatsApp tamu.</p>
       <form id="admin-login-form" class="login-form">
-        <input type="password" id="admin-pin-input" placeholder="Masukkan PIN Admin" inputmode="numeric" required autocomplete="current-password" />
+        <input type="text" id="admin-username-input" placeholder="ID Admin (cth: admin)" required autocomplete="username" />
+        <input type="password" id="admin-password-input" placeholder="Password Admin" required autocomplete="current-password" />
         <button type="submit" class="btn-primary">Masuk Admin</button>
       </form>
       <p id="login-error" class="login-error hidden"></p>

@@ -2,9 +2,9 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  const PIN_STORAGE = "undangan_admin_pin_v1";
+  const TOKEN_STORAGE = "undangan_admin_token_v1";
 
-  let adminPin = sessionStorage.getItem(PIN_STORAGE) || "";
+  let adminToken = sessionStorage.getItem(TOKEN_STORAGE) || "";
   let allGuests = [];
   let mediaStream = null;
   let scanRaf = null;
@@ -60,10 +60,8 @@
   }
 
   async function apiFetch(url, options = {}) {
-    const headers = Object.assign(
-      { "X-Admin-Pin": adminPin },
-      options.headers || {}
-    );
+    const baseHeaders = adminToken ? { "X-Admin-Token": adminToken } : {};
+    const headers = Object.assign(baseHeaders, options.headers || {});
     const res = await fetch(url, Object.assign({}, options, { headers }));
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -75,43 +73,59 @@
   }
 
   // LOGIN
-  async function tryLogin(pin) {
-    adminPin = pin;
-    await apiFetch("/api/admin/auth", { method: "POST" });
-    sessionStorage.setItem(PIN_STORAGE, pin);
+  function openDashboard() {
     $("admin-login-screen").classList.add("hidden");
     $("admin-app").classList.remove("hidden");
-    await loadGuests();
+    return loadGuests();
   }
 
   $("admin-login-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const pin = $("admin-pin-input").value.trim();
+    const username = $("admin-username-input").value.trim();
+    const password = $("admin-password-input").value;
     const errEl = $("login-error");
     errEl.classList.add("hidden");
     try {
-      await tryLogin(pin);
+      const data = await apiFetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      if (!data.token) {
+        throw new Error("Token login tidak diterima dari server.");
+      }
+      adminToken = data.token;
+      sessionStorage.setItem(TOKEN_STORAGE, adminToken);
+      await openDashboard();
     } catch (err) {
-      adminPin = "";
-      errEl.textContent = err.message || "PIN salah.";
+      adminToken = "";
+      errEl.textContent = err.message || "ID atau password salah.";
       errEl.classList.remove("hidden");
     }
   });
 
   $("btn-logout").addEventListener("click", () => {
     stopCamera();
-    sessionStorage.removeItem(PIN_STORAGE);
-    adminPin = "";
+    sessionStorage.removeItem(TOKEN_STORAGE);
+    adminToken = "";
     $("admin-app").classList.add("hidden");
     $("admin-login-screen").classList.remove("hidden");
-    $("admin-pin-input").value = "";
+    $("admin-password-input").value = "";
   });
 
-  if (adminPin) {
-    tryLogin(adminPin).catch(() => {
-      sessionStorage.removeItem(PIN_STORAGE);
-      adminPin = "";
-    });
+  if (adminToken) {
+    apiFetch("/api/admin/rsvp", { cache: "no-store" })
+      .then((data) => {
+        allGuests = Array.isArray(data.guests) ? data.guests : [];
+        $("admin-login-screen").classList.add("hidden");
+        $("admin-app").classList.remove("hidden");
+        updateStats();
+        renderGuestList();
+      })
+      .catch(() => {
+        sessionStorage.removeItem(TOKEN_STORAGE);
+        adminToken = "";
+      });
   }
 
   // GUEST LIST & STATS

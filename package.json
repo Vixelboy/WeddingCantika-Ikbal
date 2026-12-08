@@ -1,0 +1,9 @@
+{
+  "name": "undangan-caca-iqbal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Undangan Digital Caca & Iqbal dengan RSVP, QR Code Check-in, dan Web Admin (Vercel + Supabase)",
+  "engines": {
+    "node": "20.x"
+  }
+}
