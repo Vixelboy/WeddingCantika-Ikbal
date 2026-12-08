@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Northwest Signature";
+  src: url("northwest-signature-font-duo/northwest-signature.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-black: #060405;
   --bg-maroon: #360811;
@@ -9,6 +17,7 @@
   --border-subtle: rgba(255, 255, 255, 0.22);
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-handwriting: "Northwest Signature", "Ms Madi", "Sacramento", cursive;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -98,8 +107,11 @@ body.locked .main-content {
 .cover-content {
   position: relative;
   z-index: 2;
-  max-width: 520px;
+  max-width: 560px;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .cover-subtitle {
@@ -108,16 +120,17 @@ body.locked .main-content {
   font-size: clamp(1.25rem, 3.5vw, 1.65rem);
   letter-spacing: 0.04em;
   color: var(--text-muted);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.45rem;
 }
 
 .cover-names {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(2.4rem, 7vw, 3.8rem);
-  line-height: 1.12;
-  letter-spacing: 0.02em;
-  margin-bottom: 2.2rem;
+  font-family: var(--font-handwriting);
+  font-weight: 400;
+  font-size: clamp(5.2rem, 17vw, 9.5rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  margin: 0.25rem auto 1.65rem;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
 }
 
