@@ -293,10 +293,21 @@
     `;
   }
   if (cfg.media.backgroundVideo) {
-    bgVideo.src = cfg.media.backgroundVideo;
-    bgVideo.addEventListener("canplay", () => {
+    const activateBgVideo = () => {
       bgVideo.classList.add("is-ready");
-    });
+      bgFallback.style.opacity = "0";
+      bgVideo.play().catch(() => {});
+    };
+    bgVideo.muted = true;
+    bgVideo.playsInline = true;
+    bgVideo.src = cfg.media.backgroundVideo;
+    bgVideo.addEventListener("loadeddata", activateBgVideo);
+    bgVideo.addEventListener("canplay", activateBgVideo);
+    bgVideo.addEventListener("playing", activateBgVideo);
+    bgVideo.load();
+    if (bgVideo.readyState >= 2) {
+      activateBgVideo();
+    }
   }
 
   // 12. Music & Auto-Scroll Controls
@@ -392,6 +403,9 @@
     $("cover-screen").classList.add("is-opening");
     document.body.classList.remove("locked");
     $("floating-controls").classList.remove("hidden");
+    if (cfg.media.backgroundVideo) {
+      bgVideo.play().catch(() => {});
+    }
     tryPlayMusic();
     window.scrollTo({ top: 0, behavior: "instant" });
   });
@@ -710,25 +724,32 @@
     let savedOnServer = false;
     let ticketResult = null;
     if (rsvpApi && window.location.protocol.startsWith("http")) {
+      const submitBtn = $("rsvp-form").querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
       try {
         const res = await fetch(rsvpApi, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.wishes)) {
-            saveLocalWishes(data.wishes);
-            renderWishes(data.wishes);
-            savedOnServer = true;
-          }
-          if (data.ticket) {
-            ticketResult = data.ticket;
-          }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showToast(data.error || "Gagal menyimpan RSVP ke server. Coba lagi.");
+          return;
+        }
+        if (Array.isArray(data.wishes)) {
+          saveLocalWishes(data.wishes);
+          renderWishes(data.wishes);
+          savedOnServer = true;
+        }
+        if (data.ticket) {
+          ticketResult = data.ticket;
         }
       } catch {
-        // Fallback ke localStorage
+        showToast("Koneksi ke server terputus. Pastikan internet aktif dan coba lagi.");
+        return;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     }
 

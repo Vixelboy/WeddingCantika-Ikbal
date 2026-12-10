@@ -193,6 +193,7 @@ body.locked .main-content {
 .bg-video {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -208,6 +209,7 @@ body.locked .main-content {
 .bg-fallback {
   position: absolute;
   inset: -6%;
+  z-index: 0;
   background:
     radial-gradient(circle at 30% 25%, rgba(135, 22, 42, 0.58), transparent 60%),
     radial-gradient(circle at 75% 75%, rgba(105, 16, 32, 0.48), transparent 60%),
@@ -215,6 +217,7 @@ body.locked .main-content {
   background-size: cover;
   background-position: center;
   animation: kenBurnsCinematic 22s ease-in-out infinite alternate;
+  transition: opacity 0.8s ease;
 }
 
 @keyframes kenBurnsCinematic {
@@ -229,6 +232,7 @@ body.locked .main-content {
 .bg-film-grain {
   position: absolute;
   inset: 0;
+  z-index: 2;
   opacity: 0.05;
   pointer-events: none;
   background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 0);
@@ -238,6 +242,7 @@ body.locked .main-content {
 .bg-scrim {
   position: absolute;
   inset: 0;
+  z-index: 3;
   background:
     radial-gradient(circle at center, rgba(48, 8, 16, 0.22) 0%, rgba(12, 3, 6, 0.66) 100%),
     linear-gradient(180deg, rgba(24, 5, 9, 0.45) 0%, rgba(20, 4, 8, 0.28) 50%, rgba(14, 3, 6, 0.6) 100%);
@@ -884,8 +889,8 @@ body.locked .main-content {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.55rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
 }
 
 .gallery-grid.gallery-two {

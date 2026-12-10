@@ -22,7 +22,7 @@ window.INVITATION_CONFIG = {
     whatsappLink: "https://wa.me/6285320392755",
     instagram: "",
     instagramUrl: "",
-    photo: "assets/cewe.jpg",
+    photo: "assets/mempelai wanita.jpeg",
   },
 
   // Profil Mempelai Pria
@@ -34,15 +34,14 @@ window.INVITATION_CONFIG = {
     whatsappLink: "https://wa.me/6282129364713",
     instagram: "",
     instagramUrl: "",
-    photo: "assets/cowo.jpg",
+    photo: "assets/mempelai pria.jpeg",
   },
 
   // Media Latar & Musik
   media: {
-    // Jika video prewed sudah ada, taruh di folder ini lalu isi misal: "prewed.mp4"
-    backgroundVideo: "",
-    backgroundFallbackImage: "prewed 1.jpeg",
-    closingPhoto: "prewed 2.jpeg",
+    backgroundVideo: "assets/video latar.mp4",
+    backgroundFallbackImage: "assets/foto 17.jpeg",
+    closingPhoto: "assets/foto 1.jpeg",
     // Taruh file MP3 (misal: The Beatles - Here, There and Everywhere / I Will)
     // di folder ini lalu isi path-nya, contoh: "assets/music.mp3"
     backgroundMusic: "The Beatles - Here, There and Everywhere.mp3",
@@ -119,10 +118,24 @@ window.INVITATION_CONFIG = {
     items: [],
   },
 
-  // Galeri Momen
+  // Galeri Momen (16 foto -> pas 4x4)
   gallery: [
-    { src: "prewed 1.jpeg", caption: "Caca & Iqbal — Prewedding 1" },
-    { src: "prewed 2.jpeg", caption: "Caca & Iqbal — Prewedding 2" },
+    { src: "assets/foto 2.jpeg", caption: "Caca & Iqbal — Moment 1" },
+    { src: "assets/foto 3.jpeg", caption: "Caca & Iqbal — Moment 2" },
+    { src: "assets/foto 4.jpeg", caption: "Caca & Iqbal — Moment 3" },
+    { src: "assets/foto 5.jpeg", caption: "Caca & Iqbal — Moment 4" },
+    { src: "assets/foto 6.jpeg", caption: "Caca & Iqbal — Moment 5" },
+    { src: "assets/foto 7.jpeg", caption: "Caca & Iqbal — Moment 6" },
+    { src: "assets/foto 8.jpeg", caption: "Caca & Iqbal — Moment 7" },
+    { src: "assets/foto 9.jpeg", caption: "Caca & Iqbal — Moment 8" },
+    { src: "assets/foto 10.jpeg", caption: "Caca & Iqbal — Moment 9" },
+    { src: "assets/foto 11.jpeg", caption: "Caca & Iqbal — Moment 10" },
+    { src: "assets/foto 12.jpeg", caption: "Caca & Iqbal — Moment 11" },
+    { src: "assets/foto 13.jpeg", caption: "Caca & Iqbal — Moment 12" },
+    { src: "assets/foto 15.jpeg", caption: "Caca & Iqbal — Moment 13" },
+    { src: "assets/foto 16.jpeg", caption: "Caca & Iqbal — Moment 14" },
+    { src: "assets/foto 18.jpeg", caption: "Caca & Iqbal — Moment 15" },
+    { src: "assets/foto 19.jpeg", caption: "Caca & Iqbal — Moment 16" },
   ],
 
   // Wedding Gift / Amplop Digital
