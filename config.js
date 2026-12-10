@@ -27,7 +27,7 @@ window.INVITATION_CONFIG = {
 
   // Profil Mempelai Pria
   groom: {
-    fullName: "Muhamad Iqbal Al-Ihsan, S.H",
+    fullName: "Muhamad Iqbal Al Ihsan, S.H",
     childOrder: "Putra ke dua dari tiga bersaudara",
     parents: "Bapak H. Sutari & Ibu Hj. Dra. Lilis Suryani",
     whatsapp: "+62 821-2936-4713",
@@ -147,6 +147,11 @@ window.INVITATION_CONFIG = {
         bank: "BCA",
         number: "3790410776",
         holder: "Cantika Tresna Dewi",
+      },
+      {
+        bank: "BNI",
+        number: "2151785480",
+        holder: "Muhamad Iqbal Al Ihsan",
       },
       {
         bank: "DANA",
