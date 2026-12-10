@@ -16,24 +16,24 @@ window.INVITATION_CONFIG = {
   // Profil Mempelai Wanita
   bride: {
     fullName: "Cantika Tresna Dewi, S.I.Kom",
-    childOrder: "Putri Keempat dari 4 bersaudara",
+    childOrder: "Putri ke empat dari empat bersaudara",
     parents: "Bapak H. Mujib Kosasih & Ibu Euis Kurnianingsih",
     whatsapp: "085320392755",
     whatsappLink: "https://wa.me/6285320392755",
-    instagram: "",
-    instagramUrl: "",
+    instagram: "@cantikatd",
+    instagramUrl: "https://instagram.com/cantikatd",
     photo: "assets/mempelai wanita.jpeg",
   },
 
   // Profil Mempelai Pria
   groom: {
     fullName: "Muhamad Iqbal Al-Ihsan, S.H",
-    childOrder: "Putra Kedua dari 2 bersaudara",
+    childOrder: "Putra ke dua dari tiga bersaudara",
     parents: "Bapak H. Sutari & Ibu Hj. Dra. Lilis Suryani",
     whatsapp: "+62 821-2936-4713",
     whatsappLink: "https://wa.me/6282129364713",
-    instagram: "",
-    instagramUrl: "",
+    instagram: "@miqballa",
+    instagramUrl: "https://instagram.com/miqballa",
     photo: "assets/mempelai pria.jpeg",
   },
 
@@ -41,7 +41,7 @@ window.INVITATION_CONFIG = {
   media: {
     backgroundVideo: "assets/video latar.mp4",
     backgroundFallbackImage: "assets/foto 17.jpeg",
-    closingPhoto: "assets/foto 1.jpeg",
+    closingPhoto: "assets/foto 11.jpeg",
     // Taruh file MP3 (misal: The Beatles - Here, There and Everywhere / I Will)
     // di folder ini lalu isi path-nya, contoh: "assets/music.mp3"
     backgroundMusic: "The Beatles - Here, There and Everywhere.mp3",

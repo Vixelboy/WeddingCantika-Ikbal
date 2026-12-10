@@ -62,17 +62,17 @@
     $(`${prefix}-parents`).textContent = data.parents;
 
     const waBtn = $(`${prefix}-wa-link`);
-    if (data.whatsapp && data.whatsappLink) {
-      waBtn.href = data.whatsappLink;
-      $(`${prefix}-wa-handle`).textContent = data.whatsapp;
-      waBtn.classList.remove("hidden");
-    }
+    if (waBtn) waBtn.classList.add("hidden");
 
     const igBtn = $(`${prefix}-ig-link`);
     if (data.instagram && data.instagramUrl) {
       igBtn.href = data.instagramUrl;
       $(`${prefix}-ig-handle`).textContent = data.instagram;
       igBtn.classList.remove("hidden");
+    } else if (waBtn && data.whatsapp && data.whatsappLink) {
+      waBtn.href = data.whatsappLink;
+      $(`${prefix}-wa-handle`).textContent = data.whatsapp;
+      waBtn.classList.remove("hidden");
     }
   }
   hydrateProfile("bride", cfg.bride);
