@@ -427,13 +427,22 @@ body.locked .main-content {
    2 & 3. BRIDE & GROOM PROFILES
    ========================================================= */
 .section-profile {
-  min-height: 92dvh;
+  --p: 0;
+  height: 150dvh;
   padding: 0;
+  overflow: clip;
+  background-color: #080506;
+}
+
+.profile-stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  background-color: #080506;
 }
 
 .profile-photo-wrap {
@@ -449,21 +458,17 @@ body.locked .main-content {
   object-position: center top;
   display: block;
   will-change: transform, opacity;
-  transition: opacity 0.12s linear, transform 0.12s linear;
-}
-
-.section-profile {
-  --p: 0;
+  transition: opacity 0.08s linear, transform 0.08s linear;
 }
 
 .section-bride .profile-photo {
-  opacity: calc(0.12 + 0.88 * var(--p));
-  transform: translate3d(calc((1 - var(--p)) * 78px), 0, 0) scale(calc(1.07 - 0.07 * var(--p)));
+  opacity: calc(0.08 + 0.92 * var(--p));
+  transform: translate3d(calc((1 - var(--p)) * 110px), 0, 0) scale(calc(1.08 - 0.08 * var(--p)));
 }
 
 .section-groom .profile-photo {
-  opacity: calc(0.12 + 0.88 * var(--p));
-  transform: translate3d(calc((1 - var(--p)) * -78px), 0, 0) scale(calc(1.07 - 0.07 * var(--p)));
+  opacity: calc(0.08 + 0.92 * var(--p));
+  transform: translate3d(calc((1 - var(--p)) * -110px), 0, 0) scale(calc(1.08 - 0.08 * var(--p)));
 }
 
 .profile-gradient-overlay {
@@ -502,13 +507,13 @@ body.locked .main-content {
 
 .section-bride .profile-info {
   opacity: var(--p);
-  transform: translate3d(calc((1 - var(--p)) * -68px), 0, 0);
+  transform: translate3d(calc((1 - var(--p)) * -105px), 0, 0);
 }
 
 .section-groom .profile-info {
   text-align: right;
   opacity: var(--p);
-  transform: translate3d(calc((1 - var(--p)) * 68px), 0, 0);
+  transform: translate3d(calc((1 - var(--p)) * 105px), 0, 0);
 }
 
 .profile-name {
@@ -1590,7 +1595,10 @@ body.locked .main-content {
     padding: 3.5rem 1.15rem;
   }
 
-  .section-profile,
+  .section-profile {
+    padding: 0;
+  }
+
   .section-closing {
     padding: 0;
     min-height: 86dvh;
@@ -1638,7 +1646,6 @@ body.locked .main-content {
     padding: 3rem 1.5rem;
   }
 
-  .section-profile,
   .section-closing {
     min-height: 480px;
   }
@@ -1658,7 +1665,10 @@ body.locked .main-content {
     padding: 5.5rem 2rem;
   }
 
-  .section-profile,
+  .section-profile {
+    padding: 0;
+  }
+
   .section-closing {
     padding: 0;
     min-height: clamp(640px, 88dvh, 900px);

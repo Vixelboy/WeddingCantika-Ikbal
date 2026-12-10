@@ -808,8 +808,8 @@
     return Math.max(0, Math.min(1, v));
   }
 
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
   function updateProfileScrollAnimations() {
@@ -818,15 +818,15 @@
 
     profileSections.forEach((section) => {
       const rect = section.getBoundingClientRect();
-      // Entering from bottom: 0 at 95% vh -> 1 at 22% vh
-      const enterProgress = clamp01((vh * 0.95 - rect.top) / (vh * 0.73));
-      // Exiting upward: 1 when bottom >= 35% vh -> 0 when bottom <= 0
-      const exitProgress = clamp01(rect.bottom / (vh * 0.35));
-      const p = easeOutCubic(Math.min(enterProgress, exitProgress));
+      // Entering from bottom: 0 at 88% vh -> 1 at 2% vh
+      const enterProgress = clamp01((vh * 0.88 - rect.top) / (vh * 0.86));
+      // Exiting upward: 1 when bottom >= 92% vh -> 0 when bottom <= 12% vh
+      const exitProgress = clamp01((rect.bottom - vh * 0.12) / (vh * 0.80));
+      const p = easeInOutCubic(Math.min(enterProgress, exitProgress));
 
       section.style.setProperty("--p", p.toFixed(4));
       const info = section.querySelector(".profile-info");
-      if (info && p > 0.05) {
+      if (info && p > 0.02) {
         info.classList.add("visible");
       }
     });
