@@ -93,11 +93,12 @@ window.INVITATION_CONFIG = {
   dresscode: {
     title: "Dresscode",
     colors: [
+      { name: "Maroon", hex: "#6E0B14" },
       { name: "Pink", hex: "#F2B8C6" },
       { name: "White", hex: "#FFFFFF" },
       { name: "Cream", hex: "#EFE4D2" },
     ],
-    label: "Pink, White, Cream",
+    label: "Maroon, Pink, White, Cream",
     description:
       "Kepada Bapak/Ibu/Saudara/i yang kami hormati, yang akan menghadiri acara kami mohon berkenan untuk mengenakan busana sesuai warna rekomendasi.",
   },
