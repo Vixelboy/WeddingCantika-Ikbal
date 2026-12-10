@@ -84,7 +84,12 @@ body.locked .main-content {
   overflow-y: auto;
   padding: max(2rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
   background-color: #0b0305;
-  background-image: radial-gradient(circle at 50% 42%, #59101d 0%, #2d070e 42%, #100306 76%, #050102 100%);
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(89, 16, 29, 0.52) 0%, rgba(28, 5, 10, 0.7) 55%, rgba(5, 1, 2, 0.9) 100%),
+    url("assets/foto 6.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
               visibility 0.9s;
