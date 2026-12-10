@@ -448,6 +448,22 @@ body.locked .main-content {
   object-fit: cover;
   object-position: center top;
   display: block;
+  will-change: transform, opacity;
+  transition: opacity 0.12s linear, transform 0.12s linear;
+}
+
+.section-profile {
+  --p: 0;
+}
+
+.section-bride .profile-photo {
+  opacity: calc(0.12 + 0.88 * var(--p));
+  transform: translate3d(calc((1 - var(--p)) * 78px), 0, 0) scale(calc(1.07 - 0.07 * var(--p)));
+}
+
+.section-groom .profile-photo {
+  opacity: calc(0.12 + 0.88 * var(--p));
+  transform: translate3d(calc((1 - var(--p)) * -78px), 0, 0) scale(calc(1.07 - 0.07 * var(--p)));
 }
 
 .profile-gradient-overlay {
@@ -480,10 +496,19 @@ body.locked .main-content {
   margin: 0 auto;
   padding: 3rem 1.75rem 3.5rem;
   text-align: left;
+  will-change: transform, opacity;
+  transition: opacity 0.12s linear, transform 0.12s linear;
+}
+
+.section-bride .profile-info {
+  opacity: var(--p);
+  transform: translate3d(calc((1 - var(--p)) * -68px), 0, 0);
 }
 
 .section-groom .profile-info {
   text-align: right;
+  opacity: var(--p);
+  transform: translate3d(calc((1 - var(--p)) * 68px), 0, 0);
 }
 
 .profile-name {
@@ -1713,7 +1738,12 @@ body.locked .main-content {
     animation: none;
   }
 
-  .reveal-on-scroll {
+  .reveal-on-scroll,
+  .section-profile .profile-photo,
+  .section-profile .profile-info,
+  .section-profile .profile-order,
+  .section-profile .profile-parents,
+  .section-profile .profile-actions {
     opacity: 1;
     transform: none;
     transition: none;

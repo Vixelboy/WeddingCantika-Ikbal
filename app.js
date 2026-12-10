@@ -799,4 +799,46 @@
   document.querySelectorAll(".reveal-on-scroll").forEach((el) => {
     observer.observe(el);
   });
+
+  // Scroll-linked reversible slide animation for Bride & Groom profile sections
+  const profileSections = Array.from(document.querySelectorAll(".section-profile"));
+  let profileRaf = null;
+
+  function clamp01(v) {
+    return Math.max(0, Math.min(1, v));
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function updateProfileScrollAnimations() {
+    profileRaf = null;
+    const vh = window.innerHeight || 800;
+
+    profileSections.forEach((section) => {
+      const rect = section.getBoundingClientRect();
+      // Entering from bottom: 0 at 95% vh -> 1 at 22% vh
+      const enterProgress = clamp01((vh * 0.95 - rect.top) / (vh * 0.73));
+      // Exiting upward: 1 when bottom >= 35% vh -> 0 when bottom <= 0
+      const exitProgress = clamp01(rect.bottom / (vh * 0.35));
+      const p = easeOutCubic(Math.min(enterProgress, exitProgress));
+
+      section.style.setProperty("--p", p.toFixed(4));
+      const info = section.querySelector(".profile-info");
+      if (info && p > 0.05) {
+        info.classList.add("visible");
+      }
+    });
+  }
+
+  function requestProfileAnimUpdate() {
+    if (!profileRaf) {
+      profileRaf = requestAnimationFrame(updateProfileScrollAnimations);
+    }
+  }
+
+  window.addEventListener("scroll", requestProfileAnimUpdate, { passive: true });
+  window.addEventListener("resize", requestProfileAnimUpdate, { passive: true });
+  updateProfileScrollAnimations();
 })();
