@@ -42,7 +42,10 @@
       : `${cfg.couple.brideShort} & ${cfg.couple.groomShort}`;
 
   document.title = `The Wedding Of ${coupleDisplay}`;
-  $("cover-couple-names").textContent = coupleDisplay;
+  const coverEl = $("cover-couple-names");
+  if (coverEl && !coverEl.querySelector("img")) {
+    coverEl.textContent = coupleDisplay;
+  }
   $("hero-couple-names").textContent = coupleDisplay;
   $("hero-date").textContent = cfg.couple.heroSubtitleHidden || "The Wedding Invitation";
   $("gallery-couple").textContent = coupleDisplay;

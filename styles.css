@@ -85,8 +85,8 @@ body.locked .main-content {
   padding: max(2rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
   background-color: #0b0305;
   background-image:
-    radial-gradient(circle at 50% 42%, rgba(89, 16, 29, 0.52) 0%, rgba(28, 5, 10, 0.7) 55%, rgba(5, 1, 2, 0.9) 100%),
-    url("assets/foto 6.jpeg");
+    radial-gradient(circle at 50% 42%, rgba(89, 16, 29, 0.45) 0%, rgba(28, 5, 10, 0.62) 55%, rgba(5, 1, 2, 0.88) 100%),
+    url("assets/buat depan 1.jpeg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -129,14 +129,20 @@ body.locked .main-content {
 }
 
 .cover-names {
-  font-family: var(--font-handwriting);
-  font-weight: 400;
-  font-size: clamp(5.2rem, 17vw, 9.5rem);
-  line-height: 1.05;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  margin: 0.25rem auto 1.65rem;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+  margin: -1.4rem auto -0.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cover-calligraphy {
+  display: block;
+  width: min(86vw, 380px);
+  height: auto;
+  transform: translateX(-4%);
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.8));
+  pointer-events: none;
+  user-select: none;
 }
 
 .cover-guest-box {
@@ -1638,8 +1644,11 @@ body.locked .main-content {
 /* Landscape Phones (layar pendek horizontal) */
 @media (max-height: 560px) and (orientation: landscape) {
   .cover-names {
-    margin-bottom: 1.1rem;
-    font-size: 2.2rem;
+    margin: -1rem auto -0.6rem;
+  }
+
+  .cover-calligraphy {
+    width: min(55vw, 240px);
   }
 
   .cover-guest-box {
