@@ -692,16 +692,25 @@
     if (rsvpApi && window.location.protocol.startsWith("http")) {
       try {
         const res = await fetch(rsvpApi, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.wishes)) {
-            saveLocalWishes(data.wishes);
-            renderWishes(data.wishes);
-            return;
-          }
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && Array.isArray(data.wishes)) {
+          saveLocalWishes(data.wishes);
+          renderWishes(data.wishes);
+          return;
         }
+        const local = loadLocalWishes();
+        renderWishes(local);
+        if (!local.length && data && data.error) {
+          const listEl = $("rsvp-wishes-list");
+          const warn = document.createElement("p");
+          warn.className = "wish-text";
+          warn.style.color = "#f2b8c6";
+          warn.textContent = `Gagal memuat ucapan dari server: ${data.error}`;
+          listEl.appendChild(warn);
+        }
+        return;
       } catch {
-        // Fallback ke localStorage jika server API tidak tersedia
+        // Fallback ke localStorage jika offline
       }
     }
     renderWishes(loadLocalWishes());
