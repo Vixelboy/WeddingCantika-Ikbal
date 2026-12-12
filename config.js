@@ -75,7 +75,7 @@ window.INVITATION_CONFIG = {
       time: "Pukul : 09.00 WIB - Selesai",
       venue: "Al-Mumtaz Islamic Centre",
       address: "Jalan Raya Banjaran - Cimaung, Kab. Bandung, Jawa Barat",
-      mapsUrl: "https://share.google/TETqOLg7sYTfPENPr",
+      mapsUrl: "https://maps.app.goo.gl/LbGiQTJufBujMj9t8",
     },
     resepsi: {
       title: "Resepsi Pernikahan",
@@ -85,7 +85,7 @@ window.INVITATION_CONFIG = {
       time: "Pukul : 11.00 s.d 15.00 WIB",
       venue: "Al-Mumtaz Islamic Centre",
       address: "Jalan Raya Banjaran - Cimaung, Kab. Bandung, Jawa Barat",
-      mapsUrl: "https://share.google/TETqOLg7sYTfPENPr",
+      mapsUrl: "https://maps.app.goo.gl/LbGiQTJufBujMj9t8",
     },
   },
 
