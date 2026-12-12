@@ -161,7 +161,7 @@ window.INVITATION_CONFIG = {
         holder: "Muhamad Iqbal",
       },
     ],
-    shippingAddress: "",
+    shippingAddress: "TREDC.ADV Rent Outdoor Gear, Jl. Babakan Ciapus, Banjaran, Bandung",
   },
 
   // RSVP & Kontak WhatsApp
